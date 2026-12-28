@@ -2,8 +2,7 @@ global:
   version: 1.0
   css:
     base:
-      # After the variables of Olivero, which it replaces.
-      css/bridge.css: { weight: 1 }
+      css/bridge.css: {}
     theme:
       css/page.css: {}
       css/header.css: {}
@@ -15,5 +14,7 @@ global:
       css/contrast.css: {}
       css/print.css: {}
   dependencies:
+    # First: petrole replaces its variables and its rules.
+    - olivero/global-styling
     - educact_design/tokens
     - educact_design/fonts
