@@ -44,7 +44,7 @@ jobs:
           composer require --no-update "bamohssen/educact-design:1.0.x-dev"
           composer require --no-update --dev "drupal/core-dev:${{ matrix.drupal }}"
           # The archive of the core has no tests: its sources do.
-          composer config preferred-install '{"drupal/core": "source", "*": "dist"}' --json
+          composer config preferred-install.drupal/core source
           composer update --no-progress
           composer show | grep -E '^drupal/(core|olivero) '
           test -d web/themes/contrib/olivero
