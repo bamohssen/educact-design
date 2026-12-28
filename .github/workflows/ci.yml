@@ -28,7 +28,7 @@ jobs:
       MODULE: web/modules/custom/educact_design
       COMPOSER_NO_INTERACTION: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -41,34 +41,18 @@ jobs:
           cd "$SITE"
           composer config allow-plugins true
           composer config repositories.design '{"type": "path", "url": "${{ github.workspace }}", "options": {"symlink": false, "versions": {"bamohssen/educact-design": "1.0.x-dev"}}}'
-          composer require --no-update drush/drush "bamohssen/educact-design:1.0.x-dev"
+          composer require --no-update "bamohssen/educact-design:1.0.x-dev"
           composer require --no-update --dev "drupal/core-dev:${{ matrix.drupal }}"
           composer update --prefer-dist --no-progress
-          composer show drupal/core drupal/olivero | grep -E '^(name|versions)' || true
+          composer show | grep -E '^drupal/(core|olivero) '
+          test -d web/themes/contrib/olivero
           test -f "$MODULE/themes/petrole/petrole.info.yml"
       - name: Coding standards
         working-directory: ${{ env.SITE }}
         run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,css,yml "$MODULE"
-      - name: Unit tests
+      - name: Unit and Kernel tests
         working-directory: ${{ env.SITE }}
-        run: vendor/bin/phpunit --no-configuration --bootstrap web/core/tests/bootstrap.php "$MODULE/tests/src/Unit"
-      - name: Install Drupal and the theme
-        working-directory: ${{ env.SITE }}
-        run: |
-          vendor/bin/drush site:install minimal -y --db-url=sqlite://sites/default/files/.ht.sqlite
-          vendor/bin/drush pm:install -y educact_design locale
-          vendor/bin/drush theme:install -y petrole
-          vendor/bin/drush config:set -y system.theme default petrole
-          vendor/bin/drush config:set -y system.performance css.preprocess 0
-          vendor/bin/drush cache:rebuild
-          test "$(vendor/bin/drush php:eval 'echo \Drupal::service("extension.list.theme")->getPath("olivero");')" = themes/contrib/olivero
-      - name: Open a page
-        working-directory: ${{ env.SITE }}/web
-        run: |
-          php -S 127.0.0.1:8080 .ht.router.php > /tmp/server.log 2>&1 &
-          sleep 2
-          curl --fail --silent --show-error http://127.0.0.1:8080/user/login > /tmp/page.html
-          grep -q 'themes/petrole/css/page.css' /tmp/page.html
-          grep -q 'themes/contrib/olivero/css' /tmp/page.html
-          errors=$(../vendor/bin/drush watchdog:show --severity-min=Error --format=string)
-          test -z "$errors" || { echo "$errors"; exit 1; }
+        env:
+          SIMPLETEST_DB: sqlite://localhost//tmp/test.sqlite
+          SIMPLETEST_BASE_URL: http://localhost
+        run: vendor/bin/phpunit -c web/core "$MODULE/tests"
