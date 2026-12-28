@@ -1,0 +1,193 @@
+/**
+ * The page: its width, rhythm and type, the breadcrumb and the footer.
+ *
+ * White pages, one petrol accent and nothing decorative. Every sheet of the
+ * theme uses logical properties only, so that Arabic (right to left) and French
+ * (left to right) share every rule.
+ */
+body,
+.page-wrapper {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.page-wrapper {
+  max-width: none;
+}
+
+body {
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+/* Olivero narrows pages to a column of its 14-column grid: use the width. */
+.layout--content-narrow,
+.layout--pass--content-narrow > *,
+.layout--content-medium,
+.layout--pass--content-medium > * {
+  grid-column: 1 / -1;
+}
+
+.main-content__container {
+  padding-block: var(--space-5) var(--space-7);
+}
+
+/* Vertical rhythm: Olivero's margins are three times too generous here. */
+.page-title {
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.region .block,
+.block {
+  margin-block: 0 var(--space-4);
+}
+
+.field {
+  margin-block: 0 var(--space-3);
+}
+
+table {
+  margin-block: var(--space-4);
+}
+
+.panel table {
+  margin-block: 0;
+}
+
+/* A record that is never published is not a draft: no pink background. */
+.node--unpublished {
+  background: transparent;
+}
+
+.node__content {
+  padding-block-end: 0;
+}
+
+/* The title and the actions of the page share a line; the tabs take their own. */
+.region--content-above {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.region--content-above > * {
+  inline-size: auto; /* not a column of Olivero's grid */
+  margin-block: 0;
+}
+
+.region--content-above > .block-page-title-block {
+  flex: 1 1 18rem;
+}
+
+.region--content-above > .block-local-tasks-block {
+  flex-basis: 100%;
+  order: 1;
+}
+
+.action-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.action-links .button {
+  margin: 0;
+}
+
+.container {
+  margin-inline: auto;
+}
+
+/* Type: tracking depends on the size; Arabic keeps its letters joined. */
+h1,
+h2,
+h3,
+h4,
+.title,
+.page-title {
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-heading);
+}
+
+h1,
+.page-title {
+  font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+:lang(ar) {
+  letter-spacing: 0;
+}
+
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) h3,
+:lang(ar) h4,
+:lang(ar) .title,
+:lang(ar) .block__title,
+:lang(ar) .page-title {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+:lang(ar) body {
+  line-height: 1.75;
+}
+
+.block__title {
+  margin-block: 0 var(--space-3);
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-heading);
+  text-transform: none;
+}
+
+/* Olivero scrolls the trail sideways on narrow screens, which hides its last
+   link, the list of the record: it wraps instead, as on a wide screen, with
+   room between its lines. */
+.breadcrumb {
+  line-height: 1.75;
+}
+
+.breadcrumb::after {
+  content: none;
+}
+
+.breadcrumb .breadcrumb__content {
+  overflow: visible;
+  margin-inline-end: 0;
+}
+
+.breadcrumb .breadcrumb__list {
+  overflow-x: visible;
+  width: auto;
+  margin-inline: 0;
+  padding-inline-start: 0;
+  white-space: normal;
+}
+
+/* The footer: quiet, and absent when empty. */
+.site-footer {
+  background: transparent;
+  color: var(--color-ink-soft);
+  border-block-start: 1px solid var(--color-line);
+}
+
+.site-footer__inner:empty,
+.site-footer:not(:has(.site-footer__inner > *)) {
+  display: none;
+}

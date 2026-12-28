@@ -1,0 +1,19 @@
+global:
+  version: 1.0
+  css:
+    base:
+      # After the variables of Olivero, which it replaces.
+      css/bridge.css: { weight: 1 }
+    theme:
+      css/page.css: {}
+      css/header.css: {}
+      css/buttons.css: {}
+      css/forms.css: {}
+      css/tables.css: {}
+      css/messages.css: {}
+      css/motion.css: {}
+      css/contrast.css: {}
+      css/print.css: {}
+  dependencies:
+    - educact_design/tokens
+    - educact_design/fonts

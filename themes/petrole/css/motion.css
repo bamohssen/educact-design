@@ -1,0 +1,51 @@
+/**
+ * Motion. The application is used every day, so almost nothing moves:
+ * - the press of a button answers at once (100 ms);
+ * - colours, borders and shadows change in 150 ms;
+ * - a message that appears fades in (200 ms, strong ease-out).
+ * Navigation, lists and Olivero's menus are left untouched. Only transform,
+ * opacity and colours are animated, never "all".
+ */
+.button,
+input[type="submit"],
+.tabs__link,
+.action-link {
+  transition:
+    background-color var(--duration-color) ease,
+    border-color var(--duration-color) ease,
+    color var(--duration-color) ease,
+    box-shadow var(--duration-color) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.button:active,
+input[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+.messages {
+  transition:
+    opacity var(--duration-appear) var(--ease-out),
+    translate var(--duration-appear) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* Fewer and gentler: no displacement, the colour changes stay. */
+@media (prefers-reduced-motion: reduce) {
+  .button:active,
+  input[type="submit"]:active {
+    transform: none;
+  }
+
+  .messages {
+    transition: opacity var(--duration-appear) ease;
+
+    @starting-style {
+      translate: none;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/**
+ * For who asks the system for more contrast.
+ */
+@media (prefers-contrast: more) {
+  .site-header {
+    border-block-end-color: var(--color-ink);
+  }
+
+  :root {
+    --color-line: var(--color-ink-soft);
+  }
+
+  .messages {
+    border-color: var(--color-ink);
+  }
+}

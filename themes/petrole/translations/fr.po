@@ -1,0 +1,27 @@
+# petrole translations (fr).
+msgid ""
+msgstr ""
+"Project-Id-Version: petrole\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Follow"
+msgstr "Suivre"
+
+msgid "Main content"
+msgstr "Contenu principal"
+
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+msgid "Page actions"
+msgstr "Actions de la page"
+
+msgid "Skip to main content"
+msgstr "Aller au contenu principal"
+
+msgid "White text is not readable enough on this color: choose a darker one (contrast of at least 4.5:1)."
+msgstr "Le texte blanc n'est pas assez lisible sur cette couleur : choisissez-en une plus foncée (contraste d'au moins 4,5:1)."

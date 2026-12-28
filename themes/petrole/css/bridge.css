@@ -1,0 +1,18 @@
+/**
+ * Plugs the shared tokens (educact_design) into the variables of Olivero.
+ *
+ * Olivero computes its shades of the accent from its own setting,
+ * "base_primary_color": the same petrol (see BrandColorTest).
+ */
+:root {
+  --font-sans: var(--font-text);
+  --font-serif: var(--font-text);
+  --border-radius: var(--radius-field);
+
+  /* Olivero reserves a coloured strip on the left of the header and footer. */
+  --content-left: 0px; /* a unit is needed inside Olivero's calc() */
+  --max-width: 72rem;
+  --max-bg-color: 100%;
+  --site-header-height-wide: 0px;
+  --header-height-wide-when-fixed: auto;
+}

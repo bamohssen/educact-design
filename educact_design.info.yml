@@ -1,0 +1,5 @@
+name: 'EducAct Design'
+type: module
+description: 'The look shared by the sites of the association: colors, shapes, spacing, fonts, and the base theme petrole.'
+package: EducAct
+core_version_requirement: ^11.4 || ^12

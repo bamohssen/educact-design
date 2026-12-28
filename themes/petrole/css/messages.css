@@ -1,0 +1,53 @@
+/**
+ * Messages: ink on white, the state is told by the icon and the border.
+ *
+ * Olivero draws a dark box with white text, so the text, the links and the
+ * close button take the ink too.
+ */
+.messages {
+  color: var(--color-ink);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+.messages a {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.messages__close::before,
+.messages__close::after {
+  border-color: var(--color-ink-soft);
+}
+
+.messages__close:hover::before,
+.messages__close:hover::after {
+  border-color: var(--color-ink);
+}
+
+.messages--warning {
+  border-color: var(--color-warning);
+}
+
+.messages--error {
+  border-color: var(--color-danger);
+}
+
+/* The icon carries the state. */
+.messages--status .messages__icon svg {
+  fill: var(--color-success);
+}
+
+.messages--warning .messages__icon svg {
+  fill: var(--color-warning);
+}
+
+.messages--error .messages__icon svg {
+  fill: var(--color-danger);
+}
+
+.messages--info .messages__icon svg {
+  fill: var(--color-brand);
+}

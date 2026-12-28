@@ -1,0 +1,24 @@
+# A theme lists these libraries as dependencies, then maps the variables to
+# those of its base theme in its own "css/bridge.css".
+tokens:
+  version: 1.0
+  css:
+    base:
+      css/tokens.css: {}
+
+fonts:
+  version: 1.0
+  css:
+    base:
+      css/fonts.css: {}
+
+# The side menu and the top bar of the Navigation module of the core.
+navigation:
+  version: 1.0
+  css:
+    theme:
+      css/navigation.css: {}
+      css/top-bar.css: {}
+  dependencies:
+    - educact_design/tokens
+    - educact_design/fonts

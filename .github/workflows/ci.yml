@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Drupal ${{ matrix.drupal }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { drupal: '^11.5', php: '8.3' }
+          - { drupal: '^12.0', php: '8.5' }
+    env:
+      SITE: ${{ github.workspace }}/../site
+      MODULE: web/modules/custom/educact_design
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, mbstring, pdo_sqlite, xml, zip
+          tools: composer:v2
+          coverage: none
+      - name: Build a site with the package
+        run: |
+          composer create-project --no-install "drupal/recommended-project:${{ matrix.drupal }}" "$SITE"
+          cd "$SITE"
+          composer config allow-plugins true
+          composer config repositories.design '{"type": "path", "url": "${{ github.workspace }}", "options": {"symlink": false, "versions": {"bamohssen/educact-design": "1.0.x-dev"}}}'
+          composer require --no-update drush/drush "bamohssen/educact-design:1.0.x-dev"
+          composer require --no-update --dev "drupal/core-dev:${{ matrix.drupal }}"
+          composer update --prefer-dist --no-progress
+          composer show drupal/core drupal/olivero | grep -E '^(name|versions)' || true
+          test -f "$MODULE/themes/petrole/petrole.info.yml"
+      - name: Coding standards
+        working-directory: ${{ env.SITE }}
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,css,yml "$MODULE"
+      - name: Unit tests
+        working-directory: ${{ env.SITE }}
+        run: vendor/bin/phpunit --no-configuration --bootstrap web/core/tests/bootstrap.php "$MODULE/tests/src/Unit"
+      - name: Install Drupal and the theme
+        working-directory: ${{ env.SITE }}
+        run: |
+          vendor/bin/drush site:install minimal -y --db-url=sqlite://sites/default/files/.ht.sqlite
+          vendor/bin/drush pm:install -y educact_design locale
+          vendor/bin/drush theme:install -y petrole
+          vendor/bin/drush config:set -y system.theme default petrole
+          vendor/bin/drush config:set -y system.performance css.preprocess 0
+          vendor/bin/drush cache:rebuild
+          test "$(vendor/bin/drush php:eval 'echo \Drupal::service("extension.list.theme")->getPath("olivero");')" = themes/contrib/olivero
+      - name: Open a page
+        working-directory: ${{ env.SITE }}/web
+        run: |
+          php -S 127.0.0.1:8080 .ht.router.php > /tmp/server.log 2>&1 &
+          sleep 2
+          curl --fail --silent --show-error http://127.0.0.1:8080/user/login > /tmp/page.html
+          grep -q 'themes/petrole/css/page.css' /tmp/page.html
+          grep -q 'themes/contrib/olivero/css' /tmp/page.html
+          errors=$(../vendor/bin/drush watchdog:show --severity-min=Error --format=string)
+          test -z "$errors" || { echo "$errors"; exit 1; }

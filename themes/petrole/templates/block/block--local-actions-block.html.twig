@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Local actions (e.g. "Add a page") as a proper list inside a nav landmark.
+ */
+#}
+{% if content %}
+  <nav aria-label="{{ 'Page actions'|t }}">
+    <ul class="action-links">{{ content }}</ul>
+  </nav>
+{% endif %}

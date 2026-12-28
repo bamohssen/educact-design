@@ -1,0 +1,92 @@
+/**
+ * Links, buttons and tabs.
+ */
+a {
+  color: var(--color-brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  color: var(--color-brand-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* The prefix outweighs Olivero's own link colours (action links, tabs). */
+.page-wrapper .button,
+.page-wrapper input[type="submit"],
+.page-wrapper button.button {
+  min-block-size: var(--target-size);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-surface);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.page-wrapper .button:hover,
+.page-wrapper input[type="submit"]:hover {
+  background: var(--color-brand-dark);
+  color: var(--color-surface);
+}
+
+/* The quiet variant is opt-in; a plain button is the accent one. */
+.page-wrapper .button--secondary {
+  border-color: var(--color-field);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.page-wrapper .button--secondary:hover {
+  border-color: var(--color-brand);
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
+/* An unavailable button must not look like one that works. */
+.page-wrapper .button:disabled,
+.page-wrapper .button.is-disabled,
+.page-wrapper input[type="submit"]:disabled {
+  border-color: transparent;
+  background: var(--color-brand-tint);
+  color: var(--color-ink-soft);
+  cursor: not-allowed;
+}
+
+/* Tabs: pills, the active one on the tint. */
+.page-wrapper .tabs {
+  --tabs-height: 2.5rem;
+  --tabs-padding-inline: var(--space-4);
+  --tabs-letter-spacing: 0;
+  --tabs-font-size: var(--text-base);
+  --tabs-text-color: var(--color-ink);
+  --tabs-text-color-active: var(--color-ink);
+  --tabs-highlight-color: var(--color-brand);
+  --tabs-background-color: transparent;
+  --tabs-background-color-hover: var(--color-fill);
+  --tabs-border-color: transparent;
+
+  gap: var(--space-1);
+}
+
+.page-wrapper .tabs__link,
+.page-wrapper .tabs__trigger {
+  border-radius: 999px;
+}
+
+.page-wrapper .tabs__link.is-active {
+  background: var(--color-brand-tint);
+}
+
+.page-wrapper .tabs__link.is-active::after {
+  content: none;
+}

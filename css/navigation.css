@@ -1,0 +1,77 @@
+/**
+ * The side menu of the Navigation module: pale petrol, the current page white.
+ *
+ * Core paints the menu, the top bar and the control bar with the same
+ * variables: they are changed on the menu only, so that the top bar stays
+ * white. Core writes its rules with an identifier (#extra-specificity-hack);
+ * so do these selectors, to win whatever the loading order.
+ */
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] {
+  --admin-toolbar-color-white: var(--color-fill);
+  --admin-toolbar-color-gray-100: var(--color-fill);
+  --admin-toolbar-color-gray-200: var(--color-line);
+  --admin-toolbar-color-gray-300: var(--color-field);
+  --admin-toolbar-color-gray-600: var(--color-ink-soft);
+  --admin-toolbar-color-gray-700: var(--color-ink-soft);
+  --admin-toolbar-color-gray-800: var(--color-ink);
+  --admin-toolbar-color-gray-990: var(--color-ink);
+  --admin-toolbar-color-blue-200: transparent;
+  --admin-toolbar-color-focus: var(--color-brand);
+  --admin-toolbar-font-family: var(--font-text);
+  --toolbar-button-hover-bg: var(--color-brand-tint);
+  --toolbar-button-hover-color: var(--color-ink);
+  --toolbar-button-focus-color: var(--color-ink);
+  --toolbar-button-current-bg: var(--color-surface);
+  --toolbar-button-current-color: var(--color-ink);
+  --toolbar-button-has-active-child-bg: var(--color-surface);
+  --toolbar-button-has-active-child-color: var(--color-ink);
+}
+
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .toolbar-button {
+  border-radius: 1.25rem;
+  font-size: var(--text-base);
+  font-variation-settings: normal;
+  font-weight: 400;
+}
+
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .toolbar-button.current,
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .toolbar-button:has(+ .toolbar-popover__wrapper .is-active) {
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+/* Two blocks are set apart by space, not by a line. */
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .admin-toolbar__content .toolbar-block:nth-last-child(n + 2)::after {
+  border-block-start-color: transparent;
+}
+
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .toolbar-block__title {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-admin-toolbar="expanded"]:not([data-admin-toolbar-animating]) :is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .toolbar-block__title {
+  font-size: var(--text-sm);
+}
+
+/* The name next to the mark, when the menu is open. It is never translated. */
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .admin-toolbar__logo {
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html[data-admin-toolbar="expanded"]:not([data-admin-toolbar-animating]) :is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .admin-toolbar__logo::after {
+  content: "EducAct" / "";
+}
+
+/* The bar that opens the menu on a phone has the colour of the menu. */
+:is(#educact-specificity, body) .admin-toolbar-control-bar[data-drupal-admin-styles] {
+  --admin-toolbar-color-gray-100: var(--color-line);
+  --admin-toolbar-color-gray-800: var(--color-ink);
+  background: var(--color-fill);
+}

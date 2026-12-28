@@ -1,0 +1,31 @@
+/**
+ * @file
+ * The top bar of the Navigation module on a phone, in both themes.
+ *
+ * The bar is laid out for a wide screen. On a phone the administration theme
+ * keeps the margin of a side menu that is off screen, and in both themes the
+ * three columns are sized by their content, with a title that does not wrap:
+ * the bar asks for more than the screen, the page widens and, right to left,
+ * starts scrolled sideways. The margin goes, the title (the page repeats it in
+ * its heading) too, and the first column takes what is left.
+ *
+ * Core writes these rules with an identifier (#extra-specificity-hack): so do
+ * these selectors, with the attribute of the bar on top to win whatever the
+ * loading order.
+ */
+
+@media (max-width: 40rem) {
+  :is(#educact-specificity, body) .top-bar[data-drupal-admin-styles] {
+    padding-inline: 0.75rem;
+  }
+
+  :is(#educact-specificity, body) .top-bar[data-drupal-admin-styles] .top-bar__content {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    min-inline-size: 0;
+  }
+
+  :is(#educact-specificity, body) .top-bar[data-drupal-admin-styles] .top-bar__title {
+    display: none;
+  }
+}

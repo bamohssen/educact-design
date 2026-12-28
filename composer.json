@@ -1,0 +1,14 @@
+{
+    "name": "bamohssen/educact-design",
+    "description": "Look shared by the Drupal sites of the association: tokens, fonts and the base theme petrole.",
+    "type": "drupal-custom-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11.4 || ^12",
+        "drupal/olivero": "^2.0"
+    },
+    "extra": {
+        "installer-name": "educact_design"
+    }
+}

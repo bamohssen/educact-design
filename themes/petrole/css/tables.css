@@ -1,0 +1,67 @@
+/**
+ * Tables: a tinted header with round ends, then lines.
+ */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+}
+
+th {
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: start;
+}
+
+thead th:first-child {
+  border-start-start-radius: var(--radius);
+  border-end-start-radius: var(--radius);
+}
+
+thead th:last-child {
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+}
+
+/* Olivero underlines the header cells with its accent. */
+.page-wrapper table th,
+.page-wrapper table td,
+.page-wrapper .views-table th,
+.page-wrapper .views-table td,
+.page-wrapper .text-content table th,
+.page-wrapper .text-content table td {
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-block-end: 1px solid var(--color-line);
+  vertical-align: middle;
+}
+
+.page-wrapper table th,
+.page-wrapper .views-table th,
+.page-wrapper .text-content table th {
+  border-block-end: 0;
+  letter-spacing: 0;
+}
+
+/* Olivero lays a view out as a grid with a 54 px gap. */
+.view {
+  row-gap: var(--space-3);
+}
+
+/* A table wider than its panel scrolls in it: the page keeps the width of the phone. */
+.view-content:has(> .views-table) {
+  overflow-x: auto;
+}
+
+/* Not a printed grid (.lines), framed on its four sides. */
+.page-wrapper table:not(.lines) tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+/* Olivero hyphenates narrow cells ("oc-tobre"): a word stays whole. */
+.page-wrapper .views-table th,
+.page-wrapper .views-table td {
+  hyphens: manual;
+}

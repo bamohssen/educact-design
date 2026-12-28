@@ -1,0 +1,22 @@
+/**
+ * A printed page: the content, without what is only pressed on a screen.
+ */
+@media print {
+  .site-header,
+  .site-footer,
+  .breadcrumb,
+  .action-links,
+  .tabs-wrapper,
+  body > :is(.admin-toolbar, .admin-toolbar-control-bar, .top-bar) {
+    display: none;
+  }
+
+  /* A row is not cut between two sheets of paper. */
+  tr {
+    break-inside: avoid;
+  }
+
+  :is(h2, h3) {
+    break-after: avoid;
+  }
+}
