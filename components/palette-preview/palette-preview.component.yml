@@ -1,0 +1,10 @@
+name: 'Palette preview'
+description: 'A small page in the colors of a palette. Decorative: the name of the palette is next to it.'
+props:
+  type: object
+  required:
+    - palette
+  properties:
+    palette:
+      type: string
+      title: 'The value of the data-palette attribute'

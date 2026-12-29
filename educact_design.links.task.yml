@@ -1,0 +1,5 @@
+educact_design.palette:
+  title: 'Site colors'
+  route_name: educact_design.palette
+  base_route: system.themes_page
+  weight: 50

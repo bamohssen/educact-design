@@ -1,0 +1,138 @@
+/**
+ * The other palettes of the catalogue; petrol is in "tokens.css".
+ *
+ * The attribute is on <html>, or on the preview of a palette. Each palette
+ * gives every color of petrol; the tests check their contrasts. A palette close
+ * to ochre takes a petrol second series in the charts.
+ */
+[data-palette="lagoon"] {
+  --color-ink: #0f3040;
+  --color-ink-soft: #44606f;
+  --color-line: #cbe0ea;
+  --color-field: #68828f;
+  --color-brand: #0b668c;
+  --color-brand-dark: #074a67;
+  --color-brand-tint: #d3e6ef;
+  --color-fill: #e7f2f7;
+  --color-chart: #b0701f;
+}
+
+[data-palette="sea"] {
+  --color-ink: #14294a;
+  --color-ink-soft: #485a78;
+  --color-line: #cfdaea;
+  --color-field: #6c7e9b;
+  --color-brand: #1f5a9e;
+  --color-brand-dark: #15417a;
+  --color-brand-tint: #d8e3f2;
+  --color-fill: #e9f0f8;
+  --color-chart: #b0701f;
+}
+
+[data-palette="indigo"] {
+  --color-ink: #23204a;
+  --color-ink-soft: #565377;
+  --color-line: #d7d5ec;
+  --color-field: #7c799c;
+  --color-brand: #4b45a3;
+  --color-brand-dark: #342f7a;
+  --color-brand-tint: #e0def3;
+  --color-fill: #f0eff9;
+  --color-chart: #b0701f;
+}
+
+[data-palette="plum"] {
+  --color-ink: #351f3d;
+  --color-ink-soft: #62506a;
+  --color-line: #e2d6e6;
+  --color-field: #85738d;
+  --color-brand: #74407f;
+  --color-brand-dark: #552c5e;
+  --color-brand-tint: #eadff0;
+  --color-fill: #f4eef7;
+  --color-chart: #b0701f;
+}
+
+[data-palette="raspberry"] {
+  --color-ink: #3f1a2d;
+  --color-ink-soft: #6e5060;
+  --color-line: #edd6e1;
+  --color-field: #907383;
+  --color-brand: #982d66;
+  --color-brand-dark: #6f1d49;
+  --color-brand-tint: #f4dfe9;
+  --color-fill: #faeff4;
+  --color-chart: #2f7f8c;
+}
+
+[data-palette="terracotta"] {
+  --color-ink: #40251a;
+  --color-ink-soft: #6d564b;
+  --color-line: #ebd9cf;
+  --color-field: #8f7567;
+  --color-brand: #97461f;
+  --color-brand-dark: #703113;
+  --color-brand-tint: #f3e0d6;
+  --color-fill: #faf0ea;
+  --color-chart: #2f7f8c;
+}
+
+[data-palette="ochre"] {
+  --color-ink: #372b12;
+  --color-ink-soft: #655a42;
+  --color-line: #e6dcc3;
+  --color-field: #867a5f;
+  --color-brand: #7a5608;
+  --color-brand-dark: #573c03;
+  --color-brand-tint: #efe6cf;
+  --color-fill: #f8f3e6;
+  --color-chart: #2f7f8c;
+}
+
+[data-palette="cocoa"] {
+  --color-ink: #35251d;
+  --color-ink-soft: #655349;
+  --color-line: #e3d9d2;
+  --color-field: #87776d;
+  --color-brand: #6d4a37;
+  --color-brand-dark: #4d3224;
+  --color-brand-tint: #ece2db;
+  --color-fill: #f6f1ed;
+  --color-chart: #2f7f8c;
+}
+
+[data-palette="olive"] {
+  --color-ink: #26331a;
+  --color-ink-soft: #566047;
+  --color-line: #dbe2cd;
+  --color-field: #78836a;
+  --color-brand: #4a661f;
+  --color-brand-dark: #344a13;
+  --color-brand-tint: #e0e8d1;
+  --color-fill: #eff3e6;
+  --color-chart: #b0701f;
+}
+
+[data-palette="emerald"] {
+  --color-ink: #17332a;
+  --color-ink-soft: #4a6158;
+  --color-line: #cce3d8;
+  --color-field: #6b8579;
+  --color-brand: #12694a;
+  --color-brand-dark: #0a4a33;
+  --color-brand-tint: #d3e9de;
+  --color-fill: #e8f4ee;
+  --color-chart: #b0701f;
+}
+
+[data-palette="slate"] {
+  --color-ink: #1f2933;
+  --color-ink-soft: #4f5b67;
+  --color-line: #d8dde2;
+  --color-field: #75818d;
+  --color-brand: #3d5166;
+  --color-brand-dark: #2a3a4b;
+  --color-brand-tint: #dfe5ea;
+  --color-fill: #eef1f4;
+  --color-chart: #b0701f;
+}

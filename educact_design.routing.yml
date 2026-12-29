@@ -1,0 +1,7 @@
+educact_design.palette:
+  path: '/admin/appearance/colors'
+  defaults:
+    _form: '\Drupal\educact_design\Form\PaletteForm'
+    _title: 'Site colors'
+  requirements:
+    _permission: 'administer themes'

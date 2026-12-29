@@ -2,18 +2,18 @@
  * Design tokens of EducAct.
  *
  * One accent colour, petrol, its two tints, red for what is missing or
- * canceled, and an ochre that only the charts use. The only file where a color
- * is written: the themes map these names to those of their base theme, and the
- * modules (dashboard, landing page, status badge) read them with their own
- * fallbacks.
+ * canceled, and an ochre that only the charts use. The colors are only written
+ * here and in "palettes.css", which holds the other palettes: the themes map
+ * these names to those of their base theme, and the modules (dashboard, landing
+ * page, status badge) read them with their own fallbacks.
  */
-:root {
+:root,
+[data-palette="petrol"] {
   /* Neutrals. Contrast on white: ink 13.6, soft 6.7, field 4.0. */
   --color-ink: #12323b;
   --color-ink-soft: #456069;
   --color-line: #cfe0e3;
   --color-field: #6a838a;
-  --color-surface: #ffffff;
 
   /* The accent (6.6 on white), its hover, and its tints for the grounds. */
   --color-brand: #0f6674;
@@ -21,23 +21,26 @@
   --color-brand-tint: #d6e6e9;
   --color-fill: #e7f0f1;
 
-  /* States: a text or a border on white, above 4.5:1. */
-  --color-success: var(--color-brand);
-  --color-warning: #8a5a00;
-  --color-danger: #a32f3b;
-
   /* The second series of a chart, beside the accent: 4.0 on white. */
   --color-chart: #b0701f;
+}
+
+:root {
+  /* The same in every palette. States: above 4.5:1 on white. */
+  --color-surface: #ffffff;
+  --color-success: #0f6674;
+  --color-warning: #8a5a00;
+  --color-danger: #a32f3b;
 
   /* Latin first: the Arabic letters fall through to the Arabic face. */
   --font-text: figtree, "IBM Plex Sans Arabic", "Segoe UI", tahoma, sans-serif;
   --font-heading: montserrat, "IBM Plex Sans Arabic", "Segoe UI", tahoma, sans-serif;
 
-  /* Shape and depth: a hairline and a faint petrol shadow under a card. */
+  /* Shape and depth: a hairline and a faint shadow of the accent under a card. */
   --radius: 1rem;
   --radius-field: 1.375rem;
   --radius-dialog: 1.5rem;
-  --shadow: 0 4px 14px rgb(15 102 116 / 7%);
+  --shadow: 0 4px 14px color-mix(in srgb, var(--color-brand) 7%, transparent);
   --ring: 0 0 0 4px color-mix(in srgb, var(--color-brand) 22%, transparent);
 
   /* Type scale: 14 / 16 / 18 / 22 px. */

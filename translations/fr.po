@@ -1,0 +1,69 @@
+# educact_design translations (fr).
+msgid ""
+msgstr ""
+"Project-Id-Version: educact_design\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Site colors"
+msgstr "Couleurs du site"
+
+msgid "Choose the color palette of the site."
+msgstr "Choisir la palette de couleurs du site."
+
+msgid "Color palette"
+msgstr "Palette de couleurs"
+
+msgid "The buttons, texts, grounds and lines of the site change together."
+msgstr "Les boutons, les textes, les fonds et les bordures du site changent ensemble."
+
+msgctxt "Color palette"
+msgid "Petrol"
+msgstr "Pétrole"
+
+msgctxt "Color palette"
+msgid "Lagoon"
+msgstr "Lagon"
+
+msgctxt "Color palette"
+msgid "Sea blue"
+msgstr "Bleu mer"
+
+msgctxt "Color palette"
+msgid "Indigo"
+msgstr "Indigo"
+
+msgctxt "Color palette"
+msgid "Plum"
+msgstr "Prune"
+
+msgctxt "Color palette"
+msgid "Raspberry"
+msgstr "Framboise"
+
+msgctxt "Color palette"
+msgid "Terracotta"
+msgstr "Terre cuite"
+
+msgctxt "Color palette"
+msgid "Ochre"
+msgstr "Ocre"
+
+msgctxt "Color palette"
+msgid "Cocoa"
+msgstr "Cacao"
+
+msgctxt "Color palette"
+msgid "Olive"
+msgstr "Olivier"
+
+msgctxt "Color palette"
+msgid "Emerald"
+msgstr "Émeraude"
+
+msgctxt "Color palette"
+msgid "Slate"
+msgstr "Ardoise"

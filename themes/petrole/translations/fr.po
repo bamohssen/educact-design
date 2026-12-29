@@ -22,6 +22,3 @@ msgstr "Actions de la page"
 
 msgid "Skip to main content"
 msgstr "Aller au contenu principal"
-
-msgid "White text is not readable enough on this color: choose a darker one (contrast of at least 4.5:1)."
-msgstr "Le texte blanc n'est pas assez lisible sur cette couleur : choisissez-en une plus foncée (contraste d'au moins 4,5:1)."

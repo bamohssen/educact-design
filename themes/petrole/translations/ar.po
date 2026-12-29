@@ -19,6 +19,3 @@ msgstr "إجراءات الصفحة"
 
 msgid "Toggle Actions"
 msgstr "إظهار أو إخفاء الإجراءات"
-
-msgid "White text is not readable enough on this color: choose a darker one (contrast of at least 4.5:1)."
-msgstr "النص الأبيض غير واضح بما يكفي على هذا اللون: اختر لوناً أغمق (تباين 4.5:1 على الأقل)."
