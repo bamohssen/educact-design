@@ -5,6 +5,7 @@ tokens:
   css:
     base:
       css/tokens.css: {}
+      css/palettes.css: {}
 
 fonts:
   version: 1.0
@@ -22,3 +23,12 @@ navigation:
   dependencies:
     - educact_design/tokens
     - educact_design/fonts
+
+# The catalogue of the palettes, on its page only.
+palette_form:
+  version: 1.0
+  css:
+    theme:
+      css/palette-form.css: {}
+  dependencies:
+    - educact_design/tokens

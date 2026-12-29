@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\educact_design\Kernel;
 
-use Drupal\Core\Form\FormState;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\system\Form\ThemeSettingsForm;
 use Drupal\Tests\HttpKernelUiHelperTrait;
 use PHPUnit\Framework\Attributes\Group;
-use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
@@ -58,16 +56,13 @@ final class PetroleThemeTest extends KernelTestBase {
   }
 
   /**
-   * The settings form refuses a color on which white text is not readable.
+   * The one color of Olivero would have no effect: the palette replaces it.
    */
-  #[TestWith(['#ffff00', TRUE], 'yellow')]
-  #[TestWith(['#0f6674', FALSE], 'petrol')]
-  public function testSettingsRefuseLightColor(string $color, bool $refused): void {
-    $form_state = (new FormState())
-      ->setValues(['base_primary_color' => $color])
-      ->addBuildInfo('args', ['petrole']);
-    $this->container->get('form_builder')->submitForm(ThemeSettingsForm::class, $form_state);
-    $this->assertSame($refused, isset($form_state->getErrors()['base_primary_color']));
+  public function testSettingsHideTheColorOfOlivero(): void {
+    $form = $this->container->get('form_builder')->getForm(ThemeSettingsForm::class, 'petrole');
+    $utilities = $form['olivero_settings']['olivero_utilities'];
+    $this->assertFalse($utilities['olivero_color_scheme']['#access']);
+    $this->assertArrayNotHasKey('#access', $utilities['mobile_menu_all_widths']);
   }
 
 }

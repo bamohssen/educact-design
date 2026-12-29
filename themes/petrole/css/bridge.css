@@ -1,10 +1,15 @@
 /**
  * Plugs the shared tokens (educact_design) into the variables of Olivero.
  *
- * Olivero computes its shades of the accent from its own setting,
- * "base_primary_color": the same petrol (see BrandColorTest).
+ * Olivero computes its shades of the accent from its own setting: they follow
+ * the palette instead, in the same proportions.
  */
 :root {
+  --color--primary-30: color-mix(in srgb, var(--color-brand) 64%, black);
+  --color--primary-40: color-mix(in srgb, var(--color-brand) 76%, black);
+  --color--primary-50: var(--color-brand);
+  --color--primary-60: color-mix(in srgb, var(--color-brand) 76%, white);
+  --color--primary-80: color-mix(in srgb, var(--color-brand) 15%, white);
   --font-sans: var(--font-text);
   --font-serif: var(--font-text);
   --border-radius: var(--radius-field);

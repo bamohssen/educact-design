@@ -1,0 +1,58 @@
+/**
+ * The catalogue of the palettes: as many cards on a line as the page allows.
+ */
+.palette-form .form-composite {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.palette-form .fieldset__wrapper {
+  inline-size: auto;
+  max-inline-size: none;
+}
+
+.palette-form .form-radios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(8rem, 30vw, 11rem), 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.palette-form .form-type--radio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-2);
+  align-items: center;
+  position: relative;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.palette-form .form-type--radio:has(:checked) {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -1px;
+}
+
+.palette-form .form-type--radio :is(.form-radio, .form-item__label) {
+  position: static;
+  float: none;
+  margin: 0;
+  transform: none;
+}
+
+/* The label covers its card: a click on the preview chooses the palette. */
+.palette-form .form-type--radio .form-item__label::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  cursor: pointer;
+}
+
+.palette-form .form-item__suffix {
+  grid-column: 1 / -1;
+  order: -1;
+  margin: 0;
+}
