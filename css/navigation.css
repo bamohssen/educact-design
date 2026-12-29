@@ -40,6 +40,15 @@
   font-weight: 600;
 }
 
+/*
+ * Core cuts a label at the height of its line, which is the one of the letters:
+ * the dots under the Arabic ones need more room. The button keeps its height.
+ */
+:is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .toolbar-button__label {
+  margin-block: -0.375em;
+  padding-block: 0.375em;
+}
+
 /* Two blocks are set apart by space, not by a line. */
 :is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .admin-toolbar__content .toolbar-block:nth-last-child(n + 2)::after {
   border-block-start-color: transparent;
