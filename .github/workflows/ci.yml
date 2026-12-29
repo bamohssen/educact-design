@@ -42,6 +42,9 @@ jobs:
           composer config allow-plugins true
           composer config repositories.design '{"type": "path", "url": "${{ github.workspace }}", "options": {"symlink": false, "versions": {"bamohssen/educact-design": "1.0.x-dev"}}}'
           composer require --no-update "bamohssen/educact-design:1.0.x-dev"
+          # The core pins a version with security advisories (28 December 2026).
+          # @todo Remove once the core allows a fixed one: https://www.drupal.org/i/3650007
+          composer require --no-update "masterminds/html5:2.15.1 as 2.12.0"
           composer require --no-update --dev "drupal/core-dev:${{ matrix.drupal }}"
           # The archive of the core has no tests: its sources do.
           composer config preferred-install.drupal/core source

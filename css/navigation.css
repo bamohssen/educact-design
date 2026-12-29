@@ -54,7 +54,10 @@ html[data-admin-toolbar="expanded"]:not([data-admin-toolbar-animating]) :is(#edu
   font-size: var(--text-sm);
 }
 
-/* The name next to the mark, when the menu is open. It is never translated. */
+/*
+ * The name next to the mark, when the menu is open. It is never translated.
+ * A site gives its own in "--site-name".
+ */
 :is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .admin-toolbar__logo {
   align-items: center;
   gap: var(--space-2);
@@ -66,7 +69,7 @@ html[data-admin-toolbar="expanded"]:not([data-admin-toolbar-animating]) :is(#edu
 }
 
 html[data-admin-toolbar="expanded"]:not([data-admin-toolbar-animating]) :is(#educact-specificity, body) .admin-toolbar[data-drupal-admin-styles] .admin-toolbar__logo::after {
-  content: "EducAct" / "";
+  content: var(--site-name, "EducAct") / "";
 }
 
 /* The bar that opens the menu on a phone has the colour of the menu. */

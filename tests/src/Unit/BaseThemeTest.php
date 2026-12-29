@@ -31,6 +31,7 @@ final class BaseThemeTest extends TestCase {
   public static function boundaries(): array {
     return [
       'the shared styles name no theme' => ['css', '/\b(?:olivero|default_admin|petrole)\b/i'],
+      'the shared styles write no text that a site cannot change' => ['css', '/content:\s*"\w/'],
       'the base theme names no content of a site' => [
         'themes/petrole',
         '/notebook|beneficiar|\b(?:pei|pif|pit)\b|educact_(?!design)/i',
