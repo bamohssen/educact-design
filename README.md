@@ -30,6 +30,13 @@ Puis `composer require bamohssen/educact-design`. Le paquet s'installe dans `web
 - Répéter les régions de `petrole.info.yml` : un sous-thème n'en hérite pas.
 - La bibliothèque du sous-thème dépend de `petrole/global`, sinon ses styles se chargent avant ceux de `petrole`.
 - Le logo et les réglages (`base_primary_color`) viennent du site.
+- Le nom affiché à côté du logo, dans le menu d'administration ouvert, est « EducAct » par défaut. Un autre site donne le sien dans une feuille de style de son thème :
+
+  ```css
+  :root {
+    --site-name: "UTAIM";
+  }
+  ```
 
 ## Règles
 
