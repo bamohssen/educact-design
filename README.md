@@ -34,7 +34,7 @@ Puis `composer require bamohssen/educact-design`. Le paquet s'installe dans `web
 
   ```css
   :root {
-    --site-name: "UTAIM";
+    --site-name: "Mon site";
   }
   ```
 
